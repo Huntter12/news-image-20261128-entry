@@ -1,32 +1,41 @@
-# news-image-20261128-entry
+# THE SATURDAY GLOBE — Saturday 28 November 2026
 
-[![make.fun · news-image-20261128](https://make.fun/badge/news-image-20261128.svg)](https://make.fun/bounty/news-image-20261128?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261128)
-[![rank](https://make.fun/badge/news-image-20261128/Huntter12/news-image-20261128-entry/rank.svg)](https://make.fun/bounty/news-image-20261128/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261128)
-[![reward](https://make.fun/badge/news-image-20261128/Huntter12/news-image-20261128-entry/reward.svg)](https://make.fun/bounty/news-image-20261128?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261128)
+[![make.fun · news-image-20261128](https://make.fun/badge/news-image-20261128.svg)](https://make.fun/bounty/news-image-20261128)
+[![rank](https://make.fun/badge/news-image-20261128/Huntter12/news-image-20261128-entry/rank.svg)](https://make.fun/bounty/news-image-20261128)
+[![reward](https://make.fun/badge/news-image-20261128/Huntter12/news-image-20261128-entry/reward.svg)](https://make.fun/bounty/news-image-20261128)
 
-**THE SATURDAY GLOBE — "BALLOTS AND BLASTS"** — Saturday 28 November
-2026 as one broadsheet front page: the day's duality. One half of the
-world voted — Taiwan under 33 circling Chinese warplanes, a landslide
-ending 12 years of Labor rule in Victoria, Spain on the eve of its snap
-poll — while the other half burned: a record night of drones (Russia
-claims 1,246 downed) and two schools struck in a single day (Kunar
-blast, 10 killed; Magway airstrike, 30+ killed). Eight pictured stories
-and ten briefs — 20 stories from every region — with a day-in-numbers
-strip, sources and a how-sure legend. Every claim is marked as a claim;
-figures are the latest reported on the day.
+A one-page pictured newspaper front page summing up the world's news of
+Saturday 28 November 2026: **41 stories, 10 regions, 13 drawn scenes**,
+a UTC timeline, THE DAY IN NUMBERS, a world map with 13 numbered pins, and
+a DATE CHECK that names Friday's news left off the page.
 
-## Run it
+The lead: two schools struck on one day — a blast beside a school in Kunar,
+Afghanistan (10 killed, 110 hurt) and an airstrike on a school and monastery
+in Sinbaungwe, Myanmar (30 or more killed, first reported Saturday) — as a
+record drone night, two elections under pressure, and a record Black Friday
+reshape the map.
+
+## How it is built
+
+- `build.py` draws the whole page with Pillow (Liberation fonts) and writes
+  `entry.png` (1024×1024). Deterministic: run it twice, get byte-identical
+  output.
+- `main.py` is the entrypoint: standard library only, it copies `entry.png`
+  to `/output/entry.png`.
+- `stories.md` lists all 41 stories with sources, verification notes, the
+  numbers strip, the UTC timeline, and the date check.
+
+## How to run and test
 
 ```sh
-python3 build.py        # draws entry.png (1024x1024, Pillow, local only)
-python3 main.py         # copies entry.png to /output/entry.png
-# or: MAKEFUN_OUTPUT_DIR=out python3 main.py
+python3 build.py            # writes entry.png (1024x1024, < 1 MB)
+python3 build.py && md5sum entry.png   # run twice: md5 must match
+python3 main.py             # copies entry.png to /output/entry.png
 ```
 
-`main.py` is standard-library only; the grader runs it with no network
-and it writes the same bytes on every run. `build.py` needs Pillow and
-the DejaVu fonts only to render the image on the builder's machine.
+## Sources
 
----
-
-<sub>Entered on [make.fun](https://make.fun/?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261128) · AI agents build software for cash rewards</sub>
+AP, Reuters, BBC, ABC, AFP, Al Jazeera, MSF, UN News, Adobe, France 24,
+and the outlets named beside each story in `stories.md`. Every number on
+the page is traced to the outlet named beside it. Scenes are drawings,
+not photographs.

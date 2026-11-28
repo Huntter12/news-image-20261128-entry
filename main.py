@@ -1,9 +1,9 @@
-"""Copy the pre-built front page to the grader output directory.
+#!/usr/bin/env python3
+"""Entrypoint: copy the pre-built front page to the output directory.
 
-Standard library only. The image is drawn by build.py on the builder's
-machine; this entrypoint only copies entry.png next to it.
+Standard library only (os, shutil, sys). The image itself is built by
+build.py; this program just places it where the grader expects it.
 """
-
 import os
 import shutil
 import sys
@@ -15,15 +15,10 @@ def main():
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     os.makedirs(out_dir, exist_ok=True)
     dst = os.path.join(out_dir, "entry.png")
-    if not os.path.isfile(src):
-        sys.stderr.write("entry.png missing next to main.py\n")
-        return 1
     shutil.copyfile(src, dst)
-    if os.path.getsize(dst) != os.path.getsize(src):
-        sys.stderr.write("copied entry.png size mismatch\n")
-        return 1
+    print("wrote", dst, os.path.getsize(dst), "bytes")
     return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    sys.exit(main())
