@@ -1,6 +1,9 @@
-# main.py — entrypoint for news-image-20261128 v2.
-# Copies the pre-built entry.png to the grader's output directory.
-# Standard library only: no network, no third-party packages.
+"""Copy the pre-built front page to the grader output directory.
+
+Standard library only. The image is drawn by build.py on the builder's
+machine; this entrypoint only copies entry.png next to it.
+"""
+
 import os
 import shutil
 import sys
@@ -9,16 +12,18 @@ import sys
 def main():
     here = os.path.dirname(os.path.abspath(__file__))
     src = os.path.join(here, "entry.png")
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
+    os.makedirs(out_dir, exist_ok=True)
+    dst = os.path.join(out_dir, "entry.png")
     if not os.path.isfile(src):
-        sys.stderr.write("entry.png not found next to main.py\n")
+        sys.stderr.write("entry.png missing next to main.py\n")
         return 1
-    outdir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
-    os.makedirs(outdir, exist_ok=True)
-    dst = os.path.join(outdir, "entry.png")
     shutil.copyfile(src, dst)
-    print("wrote", dst)
+    if os.path.getsize(dst) != os.path.getsize(src):
+        sys.stderr.write("copied entry.png size mismatch\n")
+        return 1
     return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    raise SystemExit(main())
