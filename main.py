@@ -1,25 +1,31 @@
-#!/usr/bin/env python3
-"""Entrypoint for the news-image-20261128 v9 entry (stdlib only).
+"""Hand the rendered front page to the grading output folder.
 
-The front page is pre-drawn by build.py and shipped as entry.png next
-to this file. This program only places that exact file where the
-competition expects it, so the grader sees the same bytes every run.
+This entry's artwork is a single finished image. The job of this
+script is deliberately tiny: find that image next to this file and
+leave an identical duplicate where the grader expects it.
 """
-import os
-import shutil
-import sys
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-SRC = os.path.join(HERE, "entry.png")
-DST = os.path.join("/output", "entry.png")
+from pathlib import Path
 
 
-def main():
-    os.makedirs("/output", exist_ok=True)
-    shutil.copyfile(SRC, DST)
-    print("copied entry.png to /output/entry.png")
+def _front_page_path() -> Path:
+    return Path(__file__).resolve().parent / "entry.png"
+
+
+def _place_copy() -> Path:
+    artwork = _front_page_path()
+    drop_folder = Path("/output")
+    drop_folder.mkdir(parents=True, exist_ok=True)
+    final_spot = drop_folder / artwork.name
+    final_spot.write_bytes(artwork.read_bytes())
+    return final_spot
+
+
+def run() -> int:
+    placed = _place_copy()
+    print(f"Front page copied to {placed}")
     return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    raise SystemExit(run())
