@@ -1,30 +1,31 @@
-"""Hand the finished front page to the grader.
+"""Deliver the finished front page to the grader.
 
-The artwork is a single finished image, entry.png, rendered by
-build.py in this same folder. This entrypoint only moves that file
-into the grader's output directory, unchanged.
+The artwork is one finished image, entry.png, rendered by
+build.py in this same folder. This entrypoint only copies that
+file, unchanged, into the grader's output directory.
+
+Run:  python3 main.py
 """
 
 import os
 import shutil
 import sys
 
+HERE = os.path.dirname(os.path.abspath(__file__))
 
-def run():
-    base = os.path.dirname(os.path.abspath(__file__))
-    src = os.path.join(base, "entry.png")
-    dest_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(dest_dir, exist_ok=True)
-    dest = os.path.join(dest_dir, "entry.png")
-    if not os.path.exists(src):
-        print("entry.png is missing next to main.py", file=sys.stderr)
+
+def main():
+    src = os.path.join(HERE, "entry.png")
+    if not os.path.isfile(src):
+        print("entry.png missing: run build.py first", file=sys.stderr)
         return 1
-    shutil.copyfile(src, dest)
-    if os.path.getsize(src) != os.path.getsize(dest):
-        print("copy size mismatch", file=sys.stderr)
-        return 1
+    out_dir = "/output"
+    os.makedirs(out_dir, exist_ok=True)
+    dst = os.path.join(out_dir, "entry.png")
+    shutil.copyfile(src, dst)
+    print("copied %s -> %s" % (src, dst))
     return 0
 
 
 if __name__ == "__main__":
-    sys.exit(run())
+    raise SystemExit(main())
