@@ -3,23 +3,19 @@
 
 The front page is pre-drawn by build.py and shipped as entry.png next to
 this file. All this program does is place that exact file at the path the
-competition expects, so the grader sees the same bytes every run.
+grader expects, /output/entry.png.
 """
+
 import os
 import shutil
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, "entry.png")
-DST = os.path.join("/output", "entry.png")
+DST = os.path.join(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"),
+                   "entry.png")
 
-
-def main():
-    os.makedirs("/output", exist_ok=True)
-    shutil.copyfile(SRC, DST)
-    print("copied entry.png to /output/entry.png")
-    return 0
-
-
-if __name__ == "__main__":
-    sys.exit(main())
+os.makedirs(os.path.dirname(DST), exist_ok=True)
+shutil.copyfile(SRC, DST)
+print("copied", SRC, "->", DST)
+sys.exit(0)
