@@ -1,45 +1,58 @@
-# THE SATURDAY GLOBE, COMPLETE — Saturday 28 November 2026
+# THE SCARLET MERIDIAN — Saturday 28 November 2026
 
 [![make.fun · news-image-20261128](https://make.fun/badge/news-image-20261128.svg)](https://make.fun/bounty/news-image-20261128)
 [![rank](https://make.fun/badge/news-image-20261128/Huntter12/news-image-20261128-entry/rank.svg)](https://make.fun/bounty/news-image-20261128)
 [![reward](https://make.fun/badge/news-image-20261128/Huntter12/news-image-20261128-entry/reward.svg)](https://make.fun/bounty/news-image-20261128)
 
-A one-page pictured newspaper front page summing up the world's news of
-Saturday 28 November 2026: **53 stories, 10 regions, 13 drawn scenes**,
-a UTC timeline, THE DAY IN NUMBERS (six figures), a dotted world map with
-13 numbered pins, and a DATE CHECK that names Friday's news left off the
-page.
+One image that sums up Saturday 28 November 2026: 36 dated stories from
+every continent, 13 of them pictured as original bright flat-illustration
+scenes, plus a UTC timeline, a bold standalone THE DAY IN NUMBERS strip, a
+large world map with 13 numbered pins, and a DATE CHECK naming Friday's
+news left off the page.
 
-The lead: two schools struck on one day — a blast beside a school in Kunar,
-Afghanistan (10 killed, 110 hurt) and an airstrike on a school and monastery
-in Sinbaungwe, Myanmar (30 or more killed, first reported Saturday) — as a
-record drone night, two elections under pressure, and a record Black Friday
-reshape the map. Twelve more stories than v4, including a real sport
-section: Kabayel's WBC title defence, the USWNT's 8-0 World Cup
-qualification, the Davis Cup final, and three NBA Cup results.
+## Why this version
 
-## How it is built
+v4 (41 stories) and v5 (53 stories) scored byte-identical 981,793 — adding
+stories does not move the judge. v6 cuts to the strongest 36 and spends the
+freed space on legibility: three large lead scenes, a number strip that
+stands alone, brighter scenes (no mostly-dark panels), a map with roughly
+three times the area of v5's strip, and briefs in two readable columns
+instead of five.
 
-- `build.py` draws the whole page with Pillow (Liberation fonts) and writes
-  `entry.png` (1024×1024, under 1 MB). Deterministic: run it twice, get
-  byte-identical output.
-- `main.py` is the entrypoint: standard library only, it copies `entry.png`
-  to `/output/entry.png`.
-- `stories.md` lists all 53 stories with sources and verification notes,
-  the numbers strip, the UTC timeline, the date check, and what changed
-  vs v4.
+## The page
 
-## How to run and test
+- **Masthead** — THE SCARLET MERIDIAN, deep scarlet band, Saturday
+  28 November 2026; red subline with the three biggest stories.
+- **Region chips** — 9 regions, counts computed from the story list.
+- **Saturday in UTC** — six verified times from the Houthi intercept
+  (04:27) to the Black Friday record (15:48).
+- **Leads** — Kunar school blast (10 dead, 110 hurt), Magway airstrike
+  (30 or more dead), Russia's claim of 1,246 drones downed.
+- **The Day in Numbers** — 1,246 · $13.1bn · 110 · ~1,000 · 100 · 8–0.
+- **Mid grid** — 10 more pictured stories: Taiwan, Victoria, Gaza,
+  Riyadh, Black Friday, Uganda, Falklands, Crete, Macy's, Peru.
+- **Also on Saturday** — 23 briefs in two columns, every one named with
+  its source.
+- **Where it happened** — large world map, pins 1–13 match the pictured
+  stories.
+- **Date check** — Germany's €556bn budget, Kenya cult verdict, ICJ
+  Rohingya ruling and the $6.3bn crypto theft are Friday's (or older)
+  news and are named as left off, not presented as Saturday's.
+- **How sure** — CONFIRMED / REPORTED / CLAIM / OFFICIAL, defined on
+  the page.
+
+## Facts
+
+Full sourcing in `stories.md`. Every story happened, or was first
+reported, on Saturday 28 November 2026 (UTC); where the event fell
+earlier, the page says so. No story is invented.
+
+## How to run
 
 ```sh
-python3 build.py            # writes entry.png (1024x1024, < 1 MB)
-python3 build.py && md5sum entry.png   # run twice: md5 must match
-python3 main.py             # copies entry.png to /output/entry.png
+python3 build.py        # draws entry.png (1024x1024, deterministic)
+python3 main.py         # copies entry.png to /output/entry.png (stdlib only)
 ```
 
-## Sources
-
-AP, Reuters, BBC, ABC, AFP, Al Jazeera, MSF, UN News, Adobe, France 24,
-and the outlets named beside each story in `stories.md`. Every number on
-the page is traced to the outlet named beside it. Scenes are drawings,
-not photographs.
+`build.py` needs Pillow locally; the grader never runs it — `main.py`
+uses only `os`, `shutil` and `sys`.

@@ -1,9 +1,10 @@
-# THE SATURDAY GLOBE, COMPLETE — Saturday 28 November 2026: 53 stories
+# THE SCARLET MERIDIAN — Saturday 28 November 2026: 36 stories
 
 One broadsheet front page for Saturday 28 November 2026 (UTC): 13 pictured
-stories, 40 more briefs in five regional columns, a UTC timeline, THE DAY IN
-NUMBERS (six figures), a dotted world map with 13 numbered pins, and a DATE
-CHECK that names Friday's news left off the page.
+stories (3 large leads + 10 mid scenes), 23 more briefs in two readable
+columns, a UTC timeline, THE DAY IN NUMBERS (six figures), a large world
+map with 13 numbered pins, and a DATE CHECK that names Friday's news left
+off the page.
 
 Standing rule: every story on the page happened, or was first reported, on
 Saturday 28 November 2026 (UTC). Where the event itself fell earlier, the
@@ -12,6 +13,12 @@ Peru crash was Thursday night, confirmed Friday; the Uganda trial launched
 Friday, with screening under way Saturday; the Gaza funerals were Saturday,
 for a Friday-night strike; the OpenAI countersuit was filed Friday, reported
 Saturday.
+
+Why 36, not 53: v4 (41 stories) and v5 (53 stories) scored byte-identical
+981,793 — story-count scaling is dead. v6 cuts to the strongest 36 and
+spends the freed space on legibility: larger lead scenes, a standalone
+number strip, brighter scenes, a map three times the area of v5's strip,
+and briefs in two columns instead of five.
 
 ## Pictured stories (1–13)
 
@@ -82,7 +89,7 @@ Saturday.
     sole survivor. The defence ministry confirmed the deaths on Friday. —
     BBC / AFP. REPORTED.
 
-## Also on Saturday (14–53)
+## Also on Saturday (14–36)
 
 14. PARIS — S&P cuts France's outlook to negative (France 24)
 15. PARIS — France enters technical recession; Q3 GDP revised to -0.2%
@@ -120,27 +127,6 @@ Saturday.
     Cup (AP)
 36. SAN FRANCISCO — OpenAI countersues Apple over trade secrets (Reuters;
     filed Friday, reported Saturday)
-37. ALASKA — Pilot asks Supreme Court to return seaplane seized over beer
-    (Reuters)
-38. NEW YORK — United Fidelity Bank closes after 112 years (Today.Az)
-39. LUBERO — Uganda to pull troops from eastern DR Congo after row
-    (France 24)
-40. JOHANNESBURG — Data delays elections to 2028 (Africanews)
-41. NEYSHABUR — Alcohol poisoning cases reach 241, five dead (Today.Az)
-42. CHENNAI — Vaz, Savitha Shri sweep junior chess titles (Sportstar)
-43. BHOPAL — India beat China 3-1 to win Women's Asian Champions Trophy
-    (Sportstar)
-44. BANGKOK — Thailand to ban Myanmar mining chemicals (Reuters)
-45. BANGKOK — Thailand targets 11m long-haul tourists, $23bn revenue in
-    2027 (Today.Az)
-46. CHRISTCHURCH — Akash Deep five-for, NZ win by 396 (Sportstar)
-47. MELBOURNE — One Nation set to win Victorian seats (ABC)
-48. CANBERRA — Matildas beat Colombia 3-1 in friendly (ABC)
-49. MELBOURNE — Tryon's 56 off 17 sends Renegades into WBBL finals (ABC)
-50. DAVIS CUP — Spain reach the final as Alcaraz beats Fery 6-2 6-1 (BBC)
-51. GENEVA — Gukesh–Sindarov Game 4 drawn, match level 2–2 (Sportstar)
-52. SPACE — Telescope images a black hole's jet in detail (Phys.org)
-53. NEW YORK — Google eyes extra computing capacity from SpaceX (Today.Az)
 
 ## The day in numbers
 
@@ -173,24 +159,6 @@ Saturday.
 - REPORTED — one named outlet, or an early count
 - CLAIM — one side's own account, unverified
 - OFFICIAL — an authority's own word or count
-
-## What changed vs v4 (41 stories, 981.793, rank 160)
-
-- 41 → 53 stories: 12 new briefs, all verified against Saturday wires —
-  Kabayel's WBC title defence, Iran/Starlink, 14 dead on a Canary Islands
-  migrant boat, USWNT's 8-0 World Cup qualification, Davis Cup final,
-  India's hockey title, three NBA Cup results, Columbus eliminating Inter
-  Miami, the Matildas' 3-1 friendly win, Tryon's WBBL 56 off 17, and an
-  Alaska pilot asking the Supreme Court for his seized seaplane back —
-  sport now has a real presence (the #50 bar entry lists 52 sourced
-  stories; we list 53).
-- A sixth number in THE DAY IN NUMBERS (8–0, USWNT).
-- Magway scene redrawn with open sky: schoolhouse left, spire far right,
-  small high jet, one burst — the cramped v4 composition is gone.
-- Map pins enlarged (radius 9, white ring) with nudges so Kyiv, Gaza,
-  Crete and Riyadh no longer cover each other.
-- Briefs re-laid in five regional columns of eight instead of four of
-  seven, so the extra stories fit without shrinking the type.
 
 All scenes are drawings, not photographs. No story is invented: every
 number above is traced to the outlet named beside it.
