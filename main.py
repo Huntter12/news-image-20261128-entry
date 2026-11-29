@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Entrypoint for the news-image-20261128 v8 entry (stdlib only).
+"""Entrypoint for the news-image-20261128 v9 entry (stdlib only).
 
 The front page is pre-drawn by build.py and shipped as entry.png next
 to this file. This program only places that exact file where the
